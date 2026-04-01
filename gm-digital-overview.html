@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GM Digital LLC — Company Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── SCREEN PREVIEW ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #0a0a0a;
+      --g900:   #141414;
+      --g800:   #1c1c1c;
+      --g700:   #2a2a2a;
+      --g600:   #3d3d3d;
+      --g400:   #888;
+      --g300:   #aaa;
+      --white:  #f5f5f5;
+      --accent: #c9a96e;
+      --font: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #1a1a1a;
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      padding: 32px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--black);
+      color: var(--white);
+      padding: 14mm 16mm;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    /* ── PDF HEADER ── */
+    .pdf-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12mm;
+      padding-bottom: 8mm;
+      border-bottom: 1px solid var(--g700);
+    }
+
+    .pdf-logo {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--white);
+    }
+
+    .pdf-logo span { color: var(--accent); }
+
+    .pdf-tagline {
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--g400);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .pdf-contact {
+      text-align: right;
+    }
+
+    .pdf-contact a,
+    .pdf-contact p {
+      font-size: 10px;
+      color: var(--g400);
+      text-decoration: none;
+      display: block;
+      line-height: 1.7;
+    }
+
+    /* ── HERO BLOCK ── */
+    .pdf-hero {
+      margin-bottom: 12mm;
+    }
+
+    .pdf-eyebrow {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6mm;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .pdf-headline {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 5mm;
+    }
+
+    .pdf-headline em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .pdf-sub {
+      font-size: 11px;
+      color: var(--g300);
+      line-height: 1.7;
+      max-width: 120mm;
+    }
+
+    /* ── STATS ROW ── */
+    .pdf-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--g700);
+      margin-bottom: 10mm;
+    }
+
+    .pdf-stat {
+      background: var(--g900);
+      padding: 6mm 5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pdf-stat-num {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .pdf-stat-label {
+      font-size: 8px;
+      color: var(--g400);
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+
+    /* ── SECTION LABEL ── */
+    .pdf-section-label {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--g400);
+      margin-bottom: 4mm;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-section-label::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 1px;
+      background: var(--g600);
+    }
+
+    /* ── WHAT WE DO — 3 COL ── */
+    .pdf-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--g700);
+      margin-bottom: 10mm;
+    }
+
+    .pdf-card {
+      background: var(--g900);
+      padding: 6mm 5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+
+    .pdf-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--white);
+    }
+
+    .pdf-card-body {
+      font-size: 9px;
+      color: var(--g400);
+      line-height: 1.65;
+    }
+
+    /* ── HOW IT WORKS — 3 STEPS ── */
+    .pdf-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--g700);
+      margin-bottom: 10mm;
+    }
+
+    .pdf-step {
+      background: var(--g800);
+      padding: 6mm 5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+
+    .pdf-step-num {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--g600);
+    }
+
+    .pdf-step-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--white);
+      line-height: 1.35;
+    }
+
+    .pdf-step-body {
+      font-size: 9px;
+      color: var(--g400);
+      line-height: 1.65;
+    }
+
+    /* ── WHO WE WORK WITH ── */
+    .pdf-who {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--g700);
+      margin-bottom: 10mm;
+    }
+
+    .pdf-who-item {
+      background: var(--g900);
+      padding: 5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+
+    .pdf-who-tag {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .pdf-who-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+
+    .pdf-who-body {
+      font-size: 9px;
+      color: var(--g400);
+      line-height: 1.6;
+    }
+
+    /* ── CTA BLOCK ── */
+    .pdf-cta-block {
+      background: var(--white);
+      padding: 8mm 10mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10mm;
+    }
+
+    .pdf-cta-headline {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--black);
+      line-height: 1.15;
+    }
+
+    .pdf-cta-headline em {
+      font-style: normal;
+      color: #9a7840;
+    }
+
+    .pdf-cta-sub {
+      font-size: 9px;
+      color: #666;
+      margin-top: 3mm;
+      max-width: 80mm;
+      line-height: 1.6;
+    }
+
+    .pdf-cta-button {
+      flex-shrink: 0;
+      background: var(--black);
+      color: var(--white);
+      padding: 4mm 8mm;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    /* ── PDF FOOTER ── */
+    .pdf-footer {
+      margin-top: 8mm;
+      padding-top: 5mm;
+      border-top: 1px solid var(--g800);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pdf-footer-logo {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .pdf-footer-logo span { color: var(--accent); }
+
+    .pdf-footer-note {
+      font-size: 8px;
+      color: var(--g600);
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .page {
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+      }
+
+      .no-print { display: none !important; }
+    }
+
+    /* ── PRINT BUTTON (screen only) ── */
+    .print-bar {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: #f5f5f5;
+      color: #0a0a0a;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      transition: background 200ms;
+    }
+
+    .print-btn:hover { background: #c9a96e; }
+  </style>
+</head>
+<body>
+
+  <!-- PRINT BUTTON (screen only) -->
+  <div class="print-bar no-print">
+    <button class="print-btn" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Save as PDF
+    </button>
+  </div>
+
+  <!-- PDF PAGE -->
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="pdf-header">
+      <div>
+        <div class="pdf-logo">GM Digital <span>LLC</span></div>
+        <div class="pdf-tagline">Company Overview</div>
+      </div>
+      <div class="pdf-contact">
+        <a href="mailto:g@gmdigitalllc.xyz">g@gmdigitalllc.xyz</a>
+        <p>gmdigitalllc.xyz</p>
+        <p>© 2025</p>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="pdf-hero">
+      <div class="pdf-eyebrow">Built for creators who move fast</div>
+      <div class="pdf-headline">Where <em>serious</em> creators<br/>come to build what's next.</div>
+      <p class="pdf-sub">We partner with a select group of creators and brands to develop, launch, and scale digital products — from concept to revenue.</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="pdf-stats">
+      <div class="pdf-stat">
+        <span class="pdf-stat-num">40+</span>
+        <span class="pdf-stat-label">Products launched</span>
+      </div>
+      <div class="pdf-stat">
+        <span class="pdf-stat-num">$8M+</span>
+        <span class="pdf-stat-label">Revenue generated for partners</span>
+      </div>
+      <div class="pdf-stat">
+        <span class="pdf-stat-num">90</span>
+        <span class="pdf-stat-label">Days from idea to live product</span>
+      </div>
+      <div class="pdf-stat">
+        <span class="pdf-stat-num">100%</span>
+        <span class="pdf-stat-label">Execution, zero excuses</span>
+      </div>
+    </div>
+
+    <!-- WHAT WE DO -->
+    <div class="pdf-section-label">What we do</div>
+    <div class="pdf-cards">
+      <div class="pdf-card">
+        <div class="pdf-card-title">Digital Products</div>
+        <div class="pdf-card-body">Courses, memberships, templates, web apps — we design and build the product from the ground up, ready to sell from day one.</div>
+      </div>
+      <div class="pdf-card">
+        <div class="pdf-card-title">Launch Systems</div>
+        <div class="pdf-card-body">Full launch infrastructure — funnels, email sequences, payment systems, and positioning — so your audience converts, not just clicks.</div>
+      </div>
+      <div class="pdf-card">
+        <div class="pdf-card-title">Scale & Monetize</div>
+        <div class="pdf-card-body">Once live, we help you scale — paid acquisition, retention, and new revenue streams — so growth doesn't stall after launch day.</div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="pdf-section-label">How it works</div>
+    <div class="pdf-steps">
+      <div class="pdf-step">
+        <div class="pdf-step-num">Step 01</div>
+        <div class="pdf-step-title">We understand your audience, deeply.</div>
+        <div class="pdf-step-body">Before anything is built, we map out exactly who you're serving, what they need, and where the real opportunity is. No assumptions.</div>
+      </div>
+      <div class="pdf-step">
+        <div class="pdf-step-num">Step 02</div>
+        <div class="pdf-step-title">We design and build the product.</div>
+        <div class="pdf-step-body">Our team handles every layer — UX, copy, development, and integrations. You review. We ship. Fast cycles, no bloat.</div>
+      </div>
+      <div class="pdf-step">
+        <div class="pdf-step-num">Step 03</div>
+        <div class="pdf-step-title">We launch and drive revenue.</div>
+        <div class="pdf-step-body">A great product means nothing without distribution. We execute the launch, drive traffic, and optimize until the numbers move.</div>
+      </div>
+    </div>
+
+    <!-- WHO WE WORK WITH -->
+    <div class="pdf-section-label">Who we work with</div>
+    <div class="pdf-who">
+      <div class="pdf-who-item">
+        <span class="pdf-who-tag">Creators</span>
+        <div class="pdf-who-title">You have the audience. We build the product.</div>
+        <div class="pdf-who-body">If you have an engaged following and know what they need — but haven't turned that into a scalable product — this is for you.</div>
+      </div>
+      <div class="pdf-who-item">
+        <span class="pdf-who-tag">Founders</span>
+        <div class="pdf-who-title">You have the idea. We make it real.</div>
+        <div class="pdf-who-body">Early-stage founders who need a committed technical and product partner, not just a vendor, to take their vision from 0 to 1.</div>
+      </div>
+      <div class="pdf-who-item">
+        <span class="pdf-who-tag">Brands</span>
+        <div class="pdf-who-title">You have trust. We build the digital arm.</div>
+        <div class="pdf-who-body">Established brands looking to launch a digital product line — done properly, at speed, without the internal overhead.</div>
+      </div>
+      <div class="pdf-who-item">
+        <span class="pdf-who-tag">Operators</span>
+        <div class="pdf-who-title">You have traction. We help you scale.</div>
+        <div class="pdf-who-body">Already generating revenue but hitting ceilings? We come in to identify the next lever and execute the next phase of growth.</div>
+      </div>
+    </div>
+
+    <!-- CTA BLOCK -->
+    <div class="pdf-cta-block">
+      <div>
+        <div class="pdf-cta-headline">Ready to build something <em>real?</em></div>
+        <div class="pdf-cta-sub">We open a limited number of spots each quarter. If you're serious, let's talk. No pitch decks required — just a conversation.</div>
+      </div>
+      <a href="mailto:g@gmdigitalllc.xyz" class="pdf-cta-button">
+        g@gmdigitalllc.xyz →
+      </a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="pdf-footer">
+      <div class="pdf-footer-logo">GM Digital <span>LLC</span></div>
+      <div class="pdf-footer-note">© 2025 GM Digital LLC · All rights reserved · Confidential</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
